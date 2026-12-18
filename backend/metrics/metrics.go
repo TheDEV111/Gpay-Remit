@@ -206,6 +206,15 @@ var (
 		},
 	)
 
+	CacheOperationsTotal = prometheus.NewCounterVec(
+		prometheus.CounterOpts{
+			Namespace: "gpay_remit",
+			Name:      "cache_operations_total",
+			Help:      "Cache operations by operation and outcome (hit, miss, success, error, unavailable).",
+		},
+		[]string{"operation", "result"},
+	)
+
 	RedisEvictedKeysTotal = prometheus.NewCounter(
 		prometheus.CounterOpts{
 			Namespace: "gpay_remit",
@@ -275,6 +284,7 @@ func init() {
 		HTTPRequestsTotal,
 		RedisUp,
 		RedisCommandLatency,
+		CacheOperationsTotal,
 		RedisEvictedKeysTotal,
 		StellarHorizonUp,
 		DBConnectionsInUse,
