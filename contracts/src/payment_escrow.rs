@@ -4708,6 +4708,25 @@ impl PaymentEscrowContract {
         env.storage().instance().get(&DataKey::Admin)
     }
 
+    /// Return `true` if the contract is paused. Read-only, used by the
+    /// backend's contract health report (#513).
+    pub fn is_paused(env: Env) -> bool {
+        upgradeable::is_paused(&env)
+    }
+
+    /// Whether KYC enforcement is switched on for new escrows (#513).
+    pub fn is_kyc_enabled(env: Env) -> bool {
+        env.storage()
+            .instance()
+            .get(&DataKey::KycEnabled)
+            .unwrap_or(false)
+    }
+
+    /// The KYC configuration, if `configure_kyc` has been called (#513).
+    pub fn get_kyc_config(env: Env) -> Option<KycConfig> {
+        env.storage().instance().get(&DataKey::KycConfig)
+    }
+
     pub fn get_admin_signers(env: Env) -> Vec<Address> {
         admin_multisig::signers(&env)
     }
